@@ -7,7 +7,7 @@ Let `t_k(N)` be the least `m ≥ 1` with `N | m(m+1)…(m+k−1)`. Erdős and Ha
 | Result | Kind |
 |---|---|
 | Lower density of failures ≥ 38011/181440 ≈ 0.2095 (residues mod 9!) | Lean 4 proof, standard axioms (`lean/`) |
-| Lower density of failures > 0.4922 (exact count of residues mod 40!) | computation, two algorithms agreeing for 3 ≤ M ≤ 40 (`counting/`, `data/`) |
+| Lower density of failures > 0.4922 (exact count of residues mod 40!) | computation, not formalised; two algorithms agreeing for 3 ≤ M ≤ 40 (`counting/`, `data/`) |
 | Limit of the method: ≈ 0.505 at M = 43, ≈ 0.95 at length 30000 | random sampling, proves nothing (`sampling/`) |
 | 43 has the property (claim of Bitmatico, Zenodo 10.5281/zenodo.25569132) | independent recomputation of the 41 values (`check_43/`) |
 
@@ -22,7 +22,7 @@ The question of Erdős and Hall stays open.
 - `counting/codex/`: Codex's algorithms `records.cpp` and `prefix.cpp` (128-bit, to 33!), brute force, checks, counts; `Rapport.md` is its report (in French).
 - `counting/extension/`: our 256-bit, multithreaded, disk-sharded versions `rshard2.cpp` (records) and `pshard.cpp` (prefix), the plain 256-bit versions, `counts_34_40.txt` and logs.
 - `sampling/`: exact sampler of the limit measure (`mc2.c`, `mc.py`) and its outputs.
-- `lean/`: Lean files (on top of Martini's library) and instructions.
+- `lean/`: our Lean files. They are not a standalone Lake project: they build on top of N. F. Martini's library `Erdos394Gap` (https://github.com/rolottr/erdos-394-factorial-gap, commit 8550ea4, Lean 4.37.0, Mathlib v4.37.0); see `lean/README.md` for the build steps.
 - `check_43/`: independent check that 43 has the property.
 
 ## Reproduce the count
