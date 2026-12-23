@@ -1,0 +1,4 @@
+M=9 CRT: |R|=76022 Q=M!=362880 density=38011/181440 ~ 0.2094962522 states=680 time=0.0s
+M=9 brute: |R|=76022 density=38011/181440 ~ 0.2094962522 agree=True time=2.1s
+M=10 CRT: |R|=773348 Q=M!=3628800 density=193337/907200 ~ 0.2131139771 states=1495 time=0.0s
+M=10 brute: |R|=773348 density=193337/907200 ~ 0.2131139771 agree=True time=21.6s

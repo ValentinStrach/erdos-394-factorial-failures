@@ -1,0 +1,45 @@
+{
+  "title": "Erdős problem 394, factorial variant: lower density bounds for the failures",
+  "upload_type": "software",
+  "publication_date": "2026-12-23",
+  "language": "eng",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Strach, Valentin",
+      "affiliation": "Progresser en maths"
+    }
+  ],
+  "description": "<p>Let t_k(N) be the least m &ge; 1 such that N divides m(m+1)&hellip;(m+k&minus;1). Erd&#337;s and Hall (1978) asked whether infinitely many n satisfy t_k(n!) &lt; t_(k&minus;1)(n!) &minus; 1 for every 2 &le; k &lt; n (Erd&#337;s problem 394, factorial variant). We show that the n that fail have lower density at least 38011/181440 &asymp; 0.2095, with a Lean 4 proof (standard axioms) on top of N. F. Martini's library, and greater than 0.4922 by an exact count of residues modulo 40!, where two different algorithms agree for every modulus M! with 3 &le; M &le; 40 (not formalised). Random sampling of the limit of the method gives about 0.505 at M = 43 and 0.95 for certificates of length up to 30000; we conjecture that the failures have density 1. We also recompute independently the 41 values t_k(43!) published by Bitmatico (Zenodo 10.5281/zenodo.25569132): 43 has the property. The question of Erd&#337;s and Hall stays open. Not peer reviewed; no human mathematician has reviewed the arguments.</p><p>Prior work: N. F. Martini (github.com/rolottr/erdos-394-factorial-gap) proved in Lean the tail formula, the cases n &le; 17 and the bound 29/240; Bitmatico published bounds 0.2892 and 0.3915 and the list for n &le; 120. To our knowledge the bounds 38011/181440 and 0.4922 are new.</p><p>Contributions: work directed by Valentin Strach. Reduction, programs, Lean extension, sampler, check of n = 43 and text by Claude Opus 5.5 (Anthropic); a second Claude agent wrote an independent program; Codex (OpenAI, GPT-6.3 Astra), given only the statement, confirmed the bounds and designed the records and prefix algorithms.</p>",
+  "keywords": [
+    "Erdős problems",
+    "factorials",
+    "products of consecutive integers",
+    "natural density",
+    "Lean 4",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/rolottr/erdos-394-factorial-gap",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25569132",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://www.erdosproblems.com/394",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://progresser-en-maths.com/entiers-consecutifs-factorielle/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+*.o
+rshard2
+pshard
+workdir/

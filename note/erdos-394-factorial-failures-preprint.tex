@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype,geometry}
+\geometry{margin=2.6cm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Zh}{\widehat{\mathbb{Z}}}
+\title{Lower density bounds for the factorial gap question of Erd\H{o}s and Hall (Erd\H{o}s problem 394)}
+\author{Valentin Strach\\ \small Progresser en maths, \url{https://progresser-en-maths.com}}
+\date{23 December 2026\\[2pt] \small Preprint, not peer reviewed. Proofs, programs and text written mostly by AI systems;\\ see ``Contributions and use of AI''.}
+\hypersetup{pdftitle={Lower density bounds for the factorial gap question of Erdos and Hall (Erdos problem 394)},pdfauthor={Valentin Strach}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $N,k\ge1$ let $t_k(N)$ be the least $m\ge1$ such that $N$ divides $m(m+1)\cdots(m+k-1)$. Erd\H{o}s and Hall (1978) asked whether there are infinitely many $n$ with $t_k(n!)<t_{k-1}(n!)-1$ for every $2\le k<n$. Call $n$ a failure otherwise. N.~F.~Martini proved in Lean that the failures have lower density at least $29/240\approx0.121$. We show that the lower density of the failures is at least $38011/181440\approx0.2095$, with a complete Lean~4 proof, and at least $0.4922$ by an exact count of residues modulo $40!$. For the count, two different algorithms give the same result for every modulus $M!$ with $3\le M\le40$. This count is not formalised. The bounds increase with $M$ and converge to the Haar measure $\mu$ of the failing profinite integers. Exact random sampling estimates $\mu$ restricted to certificates of length at most $L$ at $0.505$ for $L=43$ and $0.95$ for $L=30000$. We conjecture that $\mu=1$, which would not settle the question of Erd\H{o}s and Hall. We also confirm, with a program written separately, a computation published the same day by Bitmatico: $n=43$ has the property.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 11A05, 11B65, 11Y55, 68V20.\\
+\textbf{Keywords:} Erd\H{o}s problems, factorials, products of consecutive integers, natural density, Chinese remainder theorem, formal proof.
+
+\section{Introduction}
+Erd\H{o}s and Hall \cite{eh} asked the question above (it is a variant of problem~394 on Bloom's site \cite{bloom}, and \texttt{erdos\_394.variants.factorial\_gap\_conjecture} in Formal Conjectures \cite{fc}). They reported that $n=10$ has the property, a fact checked with Selfridge. Martini \cite{martini} proved in Lean a tail formula (Lemma~\ref{lem:tail}), decided all $n\le17$ (the property holds for $n=3,4,5,7$ and $9\le n\le13$), and proved that the failures have lower density at least $29/240$. On 23 December 2026, Bitmatico \cite{bitmatico} published an exact computation: for $3\le n\le120$ the property holds exactly for $n=3,4,5,7,9,\dots,13$ and $43$, together with lower density bounds $0.2892$ (two methods) and $0.3915$ (one program).
+
+Our contributions:
+\begin{itemize}
+\item a lower density bound of $38011/181440$, proved in Lean (Theorem~\ref{thm:lean});
+\item an exact computation of the bounds $|R_M|/M!$ of Martini's method for all $M\le40$, reaching $0.4922$ (Theorem~\ref{thm:count});
+\item a description of the limit $\mu$ of the method, sampling estimates, and the conjecture $\mu=1$ (Section~\ref{sec:limit});
+\item an independent check that $43$ has the property (Section~\ref{sec:43}).
+\end{itemize}
+
+\section{Reduction}
+Write $Q_s(n)=(n+1)(n+2)\cdots(n+s)$.
+
+\begin{lemma}[Tail formula, Martini]\label{lem:tail}
+For $1\le j<n$, $t_{n-j}(n!)=j+1+S_j(n)$, where $S_j(n)=\min\{s\ge0:(j+s)!\mid Q_s(n)\}$.
+\end{lemma}
+\begin{proof}
+With $m=j+1+s$, the product $m\cdots(m+n-j-1)$ equals $(n+s)!/(j+s)!$. For $s<0$ it is a positive integer below $n!$. For $s\ge0$, $n!$ divides it if and only if $(j+s)!\mid Q_s(n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:mono}
+$S_j(n)\le S_{j+1}(n)$, and $t_k(n!)\le t_{k-1}(n!)-1$ for $2\le k<n$.
+\end{lemma}
+\begin{proof}
+$(j+1+s)!\mid Q_s$ implies $(j+s)!\mid Q_s$. If $m$ works for $k-1$, then $m-1$ works for $k$.
+\end{proof}
+
+\begin{corollary}\label{cor:fail}
+$n$ fails if and only if $S_j(n)=S_{j+1}(n)$ for some $2\le j\le n-2$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:tail}, $t_{n-j-1}-t_{n-j}=1+S_{j+1}-S_j$. The case $j=1$ never fails, since $S_1=0<S_2$.
+\end{proof}
+
+\begin{lemma}[Periodicity]\label{lem:period}
+Let $j\ge2$, $s\ge1$, $j+s+1\le M$. Suppose $(j+s+1)!\mid Q_s(a)$ and $(j+s')!\nmid Q_{s'}(a)$ for every $s'<s$. Then every $n\equiv a\pmod{M!}$ with $n\ge M+1$ fails.
+\end{lemma}
+\begin{proof}
+Divisibility of $Q_{s'}(n)$ by a divisor of $M!$ depends only on $n \bmod M!$. Hence $S_j(n)=S_{j+1}(n)=s$, and Corollary~\ref{cor:fail} applies since $j+2\le n$.
+\end{proof}
+
+Let $R_M$ be the set of residues modulo $M!$ that carry such a certificate. The lower density of the failures is at least $|R_M|/M!$. For $M=6$ this is Martini's $29/240$.
+
+\section{Lean}\label{sec:lean}
+\begin{theorem}\label{thm:lean}
+The failures have lower density at least $38011/181440\approx0.2095$. More precisely, for every $x$ there is a set $F$ of failures below $x$ with $38011\,x\le181440\,|F|+38011\cdot2\cdot9!$.
+\end{theorem}
+The proof extends Martini's library \texttt{Erdos394Gap} (Lean~4.37.0, Mathlib). The theorem \texttt{Pem394.fails\_of\_cert} formalises Lemma~\ref{lem:period} for an arbitrary $M$. The kernel then counts the certified residues modulo $8!$ ($7416$ classes, $40$ blocks) and modulo $9!$ ($76022$ classes, $355$ blocks of $1024$; $24$ minutes of kernel time). The statement is \texttt{Pem394.failures\_density\_38011\_181440}, and \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Going beyond $9!$ by enumeration is out of reach: $10!$ would take hours, and larger moduli need a verified version of the count of Section~\ref{sec:count}, which we have not written.
+
+\section{\texorpdfstring{Exact count of $|R_M|$}{Exact count of |R\_M|}}\label{sec:count}
+\paragraph{Record form.} Let $U_l=\min\{h\ge0:l!\mid Q_h(n)\}$ for $1\le l\le M$. Then $U_l\le l$, since $Q_l/l!$ is a binomial coefficient. Put $X_l=l-U_l$. We have $X_1=1$, and $X$ increases by at most $1$ per step. For $j\ge1$, the first $l$ with $X_l\ge j$ is $j+S_j$. Hence $S_j=S_{j+1}$ exactly when $X$ has strict records at two consecutive lengths $l,l+1$ with $l\ge2$, and $R_M$ is the set of residues with such a pair at lengths at most $M$.
+
+\paragraph{Prime by prime.} $U_l$ is the maximum over primes $p\le l$ of a local index $U_l^{(p)}$, which depends only on $n \bmod p^{v_p(M!)}$. By the Chinese remainder theorem, $|R_M|$ is computed by processing the primes in increasing order. A state holds the current record, whether the last length set a record, and the partial maxima at the lengths not yet final. Values that can no longer create a record are capped, which merges states without changing the count. Weights are exact integers.
+
+\paragraph{Two algorithms.} The \emph{records} algorithm is the method above. The \emph{prefix} algorithm uses instead the capacities $D_s=\max\{d\le M:d!\mid Q_s\}$, combined by a minimum over primes. Both were designed by Codex, which was given only the statement, and run up to $M=33$ with 128-bit weights. We rewrote them with 256-bit weights, threads and disk-sharded state tables. $M=40$ then takes 15 minutes on 4 cores with 15~GB of memory, with a peak of 78 million states.
+
+\begin{theorem}\label{thm:count}
+For $3\le M\le40$, $|R_M|/M!$ is given by the files of the repository. In particular
+\[ \frac{|R_{40}|}{40!}=\frac{8146847131005369787933902008917}{16549434651137870975728435200000}>0.4922, \]
+so the failures have lower density greater than $0.4922$.
+\end{theorem}
+This is a computation, not a formal proof. The checks are:
+\begin{itemize}
+\item enumeration of all residues for $M\le10$ ($773348$ classes at $10!$);
+\item a first pair of programs, written separately (Python and C, per-residue scan with the Chinese remainder theorem), agreeing with the table up to $21!$ and at $24!$;
+\item the \emph{records} and \emph{prefix} algorithms agreeing for every $M$ from $3$ to $40$;
+\item exact random sampling (Section~\ref{sec:limit}) reproducing every value within its error bar, for instance $49.21\pm0.07\,\%$ at $M=40$.
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rlr}\toprule
+$M$ & $|R_M|/M!$ & $\approx$\\\midrule
+6 & $29/240$ & 12.0833\,\%\\
+8 & $103/560$ & 18.3928\,\%\\
+9 & $38011/181440$ & 20.9496\,\%\\
+10 & $193337/907200$ & 21.3113\,\%\\
+12 & $5224243/19958400$ & 26.1756\,\%\\
+14 & $87422977/302702400$ & 28.8808\,\%\\
+16 & $489404087/1614412800$ & 30.3146\,\%\\
+18 & $2558166840683/7410154752000$ & 34.5224\,\%\\
+20 & $376552541191/959951865600$ & 39.2261\,\%\\
+24 & $425166733227184747/997377189000192000$ & 42.6284\,\%\\
+30 & $85804636926059152444429/190355670128117894400000$ & 45.0759\,\%\\
+33 & $975843751947390527159700263/2077161072438022463692800000$ & 46.9796\,\%\\
+36 & $8523486855453259169614848271/17655869115723190941388800000$ & 48.2756\,\%\\
+39 & $252399452002022058910071667477/513603144345658064763985920000$ & 49.1428\,\%\\
+40 & $8146847131005369787933902008917/16549434651137870975728435200000$ & 49.2273\,\%\\\bottomrule
+\end{tabular}
+\caption{Bounds $|R_M|/M!$ (percentages truncated). All values for $3\le M\le40$ are in the repository.}
+\end{table}
+
+\section{The limit of the method}\label{sec:limit}
+Every residue of $R_M$ lifts into $R_{M+1}$, so $|R_M|/M!$ is nondecreasing. Its limit is the Haar measure $\mu$, on the profinite integers $\Zh$, of the set of $n$ for which $X$ has two consecutive strict records at some finite length. The lower density of the failures is at least $\mu$.
+
+\paragraph{Sampling.} The local data needed up to length $L$ can be sampled exactly: for each prime $p\le L$, draw $n \bmod p^a$ with $p^a\ge L$, plus a geometric extra valuation for the multiple of $p^a$ in the window, if any. The proportion of samples with a certificate of length at most $L$ is: $49.21\,\%$ for $L=40$ ($2\cdot10^6$ samples, $\pm0.07$), $50.51\,\%$ for $L=43$, $79.0\,\%$ for $L=300$, $86.7\,\%$ for $L=1000$, $92.5\,\%$ for $L=5000$ ($\pm0.7$) and $95.3\,\%$ for $L=30000$ ($600$ samples, $\pm1.7$). The deficit decreases roughly like $L^{-0.37}$. Sampling proves nothing; it only predicts that the exact bound would pass $1/2$ at $M=43$, which we have not computed.
+
+\begin{conjecture}
+$\mu=1$. In particular the failures have density $1$.
+\end{conjecture}
+\paragraph{Heuristic.} A new record of $X$ at length $l$ means $U_l=U_{l-1}=h$. A second record at $l+1$ requires $(l+1)!\mid Q_h$. When $l+1$ has only small prime factors, we expect this to happen with a probability bounded below, since $Q_h$ carries extra $p$-adic valuation from the carries of $n+h$ in base $p$, while we expect the record height to stay of order $\log l$. We expect records to keep occurring, so two consecutive ones should eventually occur with probability $1$. The conditioning on the earlier records is the obstacle to a proof. Bitmatico \cite{bitmatico} proves a related conditional statement: if almost all $n$ have many ``prime starts'', the failures have density $1$.
+
+Even if the conjecture holds, the integers with the property, if infinite in number, would only have density $0$; the question of Erd\H{o}s and Hall would stay open. Bitmatico's Corollary~7 shows, in the same direction, that failures with $n-k\le41$ alone cannot prove that all large $n$ fail.
+
+\section{\texorpdfstring{The case $n=43$}{The case n = 43}}\label{sec:43}
+We recomputed $t_k(43!)$ for $2\le k\le42$ with our own program, written without reading Bitmatico's. For each prime $p\le n$, the good $x=m-1$ satisfy $v_p((x+k)!/x!)\ge v_p(n!)$. For $p^i>k$ the conditions $x \bmod p^i\ge p^i-k$ are nested, so the good $x$ form a disjoint union of classes. The least $m$ is found by a depth-first search over the Chinese remainder combinations, pruned because a lift of a residue $r$ modulo $Q$ is at least $r$. All $41$ values agree with Bitmatico's. Each value is checked directly to be in the set. For every $k$, $t_k(43!)+1$ does not work for $k-1$, so $43$ has the property. The tightest step is $t_{36}(43!)=238$, $t_{35}(43!)=240$. The same program gives the list $3,4,5,7,9,\dots,13$ for $n\le30$, and confirms that $40$, $41$ and $42$ fail. We have not checked Bitmatico's other values.
+
+\section{Earlier work}
+Besides \cite{eh,bloom,fc,martini,bitmatico}, we searched on 23 December 2026 arXiv, zbMATH (the $9$ documents citing \cite{eh}), Google Scholar ($19$ citing documents), OEIS, Zenodo, DataCite, Hexagon, GitHub, Palomar and the forum of erdosproblems.com. Apart from Martini's $29/240$ and Bitmatico's bounds, we found no density bound for this question. Our earlier bound $34.5\,\%$ (modulus $18!$) was posted on our website on 23 December 2026 at 11:13 UTC. A search that finds nothing establishes no priority; to our knowledge the bounds of Theorems~\ref{thm:lean} and~\ref{thm:count} are new.
+
+\section*{Contributions and use of AI}
+Valentin Strach directed the work. Claude Opus 5.5 (Anthropic, Claude Code) wrote the reduction, the first counting program, the Lean extension, the 256-bit parallel versions of the algorithms, the sampler of $\mu$, the check of $n=43$ and this text. A separate Claude agent, given only the statement, derived the reduction and wrote a second program (Python and C, up to $24!$). Codex (OpenAI, model GPT-6.3 Astra), given only the statement, confirmed the bounds and designed the \emph{records} and \emph{prefix} algorithms (up to $33!$). The tail formula and the Lean library are Martini's; according to his repository, his proofs were written by an AI agent. No human mathematician has reviewed our arguments. The computations are mechanical checks and the comparisons between programs are AI counter-expertise, not peer review.
+
+\section*{Reproducibility}
+Programs, counts for $3\le M\le40$, logs, sampler and Lean files: \url{https://github.com/ValentinStrach/erdos-394-factorial-failures} (archived on Zenodo).
+
+\begin{thebibliography}{9}
+\bibitem{eh} P.~Erd\H{o}s and R.~R.~Hall, On some unconventional problems on the divisors of integers, \emph{J. Austral. Math. Soc. (Ser. A)} 25 (1978), 479--485.
+\bibitem{bloom} T.~F.~Bloom, Erd\H{o}s problem \#394, \url{https://www.erdosproblems.com/394}.
+\bibitem{fc} Google DeepMind, Formal Conjectures, \texttt{ErdosProblems/394.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{martini} N.~F.~Martini, erdos-394-factorial-gap, \url{https://github.com/rolottr/erdos-394-factorial-gap}, December 2026; Palomar PALOMAR-2026-12-23-000084.
+\bibitem{bitmatico} Bitmatico, Erd\H{o}s Problem 394, gaps of $t_k(n!)$: 43 has the property, and the complete list for $n\le120$, Zenodo, 23 December 2026, \url{https://doi.org/10.5281/zenodo.25569132}.
+\end{thebibliography}
+\end{document}
