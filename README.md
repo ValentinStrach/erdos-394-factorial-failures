@@ -4,7 +4,7 @@
 
 Archived on Zenodo: version 1.0.0, DOI [10.5281/zenodo.25571709](https://doi.org/10.5281/zenodo.25571709); all versions, DOI [10.5281/zenodo.25571708](https://doi.org/10.5281/zenodo.25571708).
 
-Preprint (CC BY 4.0): [`note/erdos-394-factorial-failures-preprint.pdf`](note/erdos-394-factorial-failures-preprint.pdf). Not peer reviewed; no human mathematician has reviewed the arguments.
+Preprint (CC BY 4.0) on alphaXiv, version 1: [2612.erdos-394-factorial-failures](https://www.alphaxiv.org/abs/2612.erdos-394-factorial-failures), DOI [10.83249/50t6-3951](https://doi.org/10.83249/50t6-3951); copy in [`note/`](note/erdos-394-factorial-failures-preprint.pdf). Not peer reviewed; no human mathematician has reviewed the arguments.
 
 Let `t_k(N)` be the least `m ≥ 1` with `N | m(m+1)…(m+k−1)`. Erdős and Hall (1978) asked whether infinitely many `n` satisfy `t_k(n!) < t_(k−1)(n!) − 1` for every `2 ≤ k < n`. Call `n` a *failure* otherwise. Martini proved in Lean that failures have lower density ≥ 29/240.
 
