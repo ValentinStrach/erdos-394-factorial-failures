@@ -41,7 +41,7 @@ M = 40 takes about 15 minutes on 4 cores with 15 GB of memory and up to about 20
 
 ## Contributions and use of AI
 
-Directed by Valentin Strach (Progresser en maths). Reduction, first programs, Lean extension, 256-bit parallel versions, sampler, check of n = 43 and text by Claude Opus 5.5 (Anthropic). A second Claude agent, given only the statement, wrote the programs in `counting/independent/`. Codex (OpenAI, GPT-6.3 Astra), given only the statement, confirmed the bounds and designed the records and prefix algorithms. The tail formula and the Lean library `Erdos394Gap` are N. F. Martini's. Comparisons between programs are AI counter-expertise, not peer review.
+Directed by Valentin Strach (Progresser en maths). Reduction, first programs, Lean extension, 256-bit parallel versions, sampler, check of n = 43 and text by Claude (Anthropic, models Claude Opus 5.6 and Claude Opus 5.5, in Claude Code); both models served in the same working session, and we do not separate their parts. A second Claude agent, given only the statement, wrote the programs in `counting/independent/`. Codex (OpenAI, GPT-6.3 Astra), given only the statement, confirmed the bounds and designed the records and prefix algorithms. The tail formula and the Lean library `Erdos394Gap` are N. F. Martini's. Comparisons between programs are AI counter-expertise, not peer review.
 
 ## License
 

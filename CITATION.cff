@@ -16,4 +16,4 @@ abstract: >-
   have lower density at least 38011/181440 (Lean 4 proof on top of N. F. Martini's library) and greater than 0.4922
   (exact count of residues modulo 40!, two algorithms agreeing for 3 <= M <= 40). Includes a sampler of the limit
   of the method and an independent check that 43 has the property. Work directed by the author; programs, proofs
-  and text by Claude Opus 5.5 (Anthropic); algorithms designed by Codex (OpenAI, GPT-6.3 Astra). Not peer reviewed.
+  and text by Claude (Anthropic, models Claude Opus 5.6 and Claude Opus 5.5, in Claude Code, parts not separated); algorithms designed by Codex (OpenAI, GPT-6.3 Astra). Not peer reviewed.
